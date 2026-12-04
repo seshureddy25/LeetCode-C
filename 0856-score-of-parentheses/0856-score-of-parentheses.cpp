@@ -2,21 +2,24 @@
 class Solution {
 public:
     int scoreOfParentheses(string s) {
-        int depth = 0;
-        int score = 0;
-
-        for (int i = 0; i < s.length(); i++) {
-            if (s[i] == '(') {
-                depth++;
-            } else {
-                depth--;
-
-                if (s[i - 1] == '(') {
-                    score += (1 << depth);
-                }
+        stack<int> stk;
+        stk.push(0);
+        for(int i=0;i<s.length();i++)
+        {
+            if(s[i]=='(')
+            {
+                stk.push(0);
+            }
+            else
+            {
+                int val=stk.top();
+                stk.pop();
+                int score=max(2*val,1);
+                int top=stk.top();
+                stk.pop();
+                stk.push(score+top);
             }
         }
-
-        return score;
+        return stk.top();
     }
 };
